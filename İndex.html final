@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RJ Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter', sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#0a0a0a;
+  color:#fff;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero::before{
+  content:'';
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:url('https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=80') center/cover;
+  filter:brightness(0.35);
+  transform:scale(1.1);
+  animation:zoom 14s ease-in-out infinite alternate;
+}
+
+@keyframes zoom{
+  from{transform:scale(1.1);}
+  to{transform:scale(1.25);}
+}
+
+.overlay{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.65);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  animation:fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+  font-size:74px;
+  letter-spacing:7px;
+  font-weight:800;
+}
+
+.tag{
+  margin-top:10px;
+  color:#b8924a;
+  font-size:13px;
+  letter-spacing:3px;
+}
+
+p{
+  margin-top:15px;
+  color:#ccc;
+  font-size:14px;
+}
+
+/* BUTTONS */
+.btns{
+  margin-top:35px;
+}
+
+.btns a{
+  display:inline-block;
+  margin:10px;
+  padding:12px 24px;
+  border:1px solid #b8924a;
+  color:#b8924a;
+  text-decoration:none;
+  font-size:13px;
+  transition:0.3s;
+}
+
+.btns a:hover{
+  background:#b8924a;
+  color:#000;
+  transform:translateY(-2px);
+}
+
+/* SECTIONS */
+section{
+  padding:100px 10%;
+}
+
+h2{
+  color:#b8924a;
+  margin-bottom:25px;
+  letter-spacing:2px;
+}
+
+/* ABOUT */
+.about{
+  max-width:850px;
+  color:#bbb;
+  line-height:1.9;
+}
+
+/* PORTFOLIO */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:#151515;
+  height:240px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#666;
+  border:1px solid #222;
+  transition:0.3s;
+  position:relative;
+}
+
+.card:hover{
+  transform:scale(1.03);
+  border-color:#b8924a;
+  color:#b8924a;
+}
+
+.card::after{
+  content:"VIEW PROJECT";
+  position:absolute;
+  bottom:10px;
+  right:10px;
+  font-size:11px;
+  color:#b8924a;
+  opacity:0;
+  transition:0.3s;
+}
+
+.card:hover::after{
+  opacity:1;
+}
+
+/* ORDER */
+.order{
+  background:#111;
+  text-align:center;
+}
+
+form{
+  max-width:600px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+input,select,textarea{
+  padding:12px;
+  background:#1a1a1a;
+  border:1px solid #333;
+  color:#fff;
+  outline:none;
+}
+
+textarea{
+  min-height:120px;
+  resize:none;
+}
+
+button{
+  padding:14px;
+  background:#25D366;
+  border:none;
+  font-weight:600;
+  cursor:pointer;
+  color:#000;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.03);
+}
+
+/* CONTACT */
+.contact{
+  text-align:center;
+}
+
+.whatsapp{
+  display:inline-block;
+  margin-top:25px;
+  padding:14px 30px;
+  background:#25D366;
+  color:#000;
+  font-weight:600;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.footer{
+  text-align:center;
+  padding:40px;
+  color:#444;
+  border-top:1px solid #1a1a1a;
+  font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="overlay"></div>
+
+  <div class="hero-content">
+    <h1>RJ STUDIO</h1>
+    <div class="tag">ARCHITECTURE • INTERIOR • 3D • GRAPHIC DESIGN</div>
+    <p>Minimal • Precise • High-End Visual Identity</p>
+
+    <div class="btns">
+      <a href="#portfolio">PORTFOLIO</a>
+      <a href="https://wa.me/989190232981" target="_blank">WHATSAPP</a>
+      <a href="https://instagram.com/rj_.designe._rj" target="_blank">INSTAGRAM</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section>
+  <h2>ABOUT</h2>
+  <div class="about">
+    RJ Studio is a creative design studio focused on architecture, interior design,
+    3D visualization and graphic design. The studio works with a minimal, precise
+    and realistic design approach to deliver high-end visual results.
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <h2>SELECTED WORKS</h2>
+
+  <div class="grid">
+    <div class="card">ARCHITECTURE</div>
+    <div class="card">INTERIOR DESIGN</div>
+    <div class="card">3D VISUALIZATION</div>
+    <div class="card">GRAPHIC DESIGN</div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="order">
+  <h2>ORDER PROJECT</h2>
+
+  <form id="orderForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+
+    <select id="type">
+      <option>Interior Design</option>
+      <option>Architecture</option>
+      <option>3D Visualization</option>
+      <option>Graphic Design</option>
+    </select>
+
+    <textarea id="details" placeholder="Project Details" required></textarea>
+
+    <input type="text" id="budget" placeholder="Budget (optional)">
+
+    <button type="submit">SEND TO WHATSAPP</button>
+  </form>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+  <h2>CONTACT</h2>
+  <p style="color:#aaa">Let’s build something powerful</p>
+
+  <a class="whatsapp" href="https://wa.me/989190232981">
+    MESSAGE DIRECT
+  </a>
+</section>
+
+<div class="footer">
+  © 2026 RJ Studio — All Rights Reserved
+</div>
+
+<script>
+document.getElementById("orderForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let name = document.getElementById("name").value;
+  let type = document.getElementById("type").value;
+  let details = document.getElementById("details").value;
+  let budget = document.getElementById("budget").value;
+
+  let msg =
+`RJ Studio New Order:
+Name: ${name}
+Type: ${type}
+Details: ${details}
+Budget: ${budget}`;
+
+  let url = "https://wa.me/989190232981?text=" + encodeURIComponent(msg);
+
+  window.open(url, "_blank");
+});
+</script>
+
+</body>
+</html>
